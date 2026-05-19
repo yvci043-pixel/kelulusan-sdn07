@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengumuman Kelulusan Kelas 6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background: url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1470&auto=format&fit=cover') no-repeat center center fixed;
+            background-size: cover;
+            padding: 20px;
+        }
+        .wadah {
+            max-width: 520px;
+            margin: 30px auto;
+            background: rgba(255, 255, 255, 0.96); 
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            padding: 30px;
+            text-align: center;
+        }
+        .bagian-awal {
+            width: 100%;
+            height: 140px;
+            background: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1470&auto=format&fit=cover') no-repeat center;
+            background-size: cover;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        .bayangan-teks {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); 
+            border-radius: 12px;
+        }
+        .bagian-awal h2 {
+            position: relative;
+            color: #ffffff;
+            font-size: 17px;
+            line-height: 1.5;
+            padding-top: 30px;
+            font-weight: bold;
+            text-shadow: 1px 1px 4px #000;
+        }
+        .hitung-mundur-container {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 20px 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .status-waktu {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            color: #e0e0e0;
+        }
+        .grid-countdown {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .kartu-waktu {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 5px;
+            border-radius: 8px;
+            min-width: 70px;
+        }
+        .angka-waktu {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            display: block;
+        }
+        .label-waktu {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #f0f0f0;
+            font-weight: bold;
+        }
+        .waktu-habis {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2ecc71;
+        }
+        .masukan {
+            margin: 20px 0;
+        }
+        input {
+            width: 90%;
+            padding: 14px;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            text-align: center;
+            background: #fff;
+        }
+        input:disabled {
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+        .tombol {
+            background: linear-gradient(135deg, #27ae60, #1e8449);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 90%;
+        }
+        .tombol:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+        .hasil {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            display: none;
+            font-weight: bold;
+        }
+        .lulus {
+            background-color: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+        }
+        .nama-siswa { font-size: 18px; margin: 10px 0; }
+        .status { font-size: 24px; margin-top: 10px; }
+        .info {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #64748b;
+            border-top: 1px dashed #cbd5e1;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wadah">
+    <div class="bagian-awal">
+        <div class="bayangan-teks"></div>
+        <h2>Pengumuman Kelulusan<br>Peserta Didik Kelas 6<br>SD NEGERI PONDOK LABU 07<br>Tahun Pelajaran 2025/2026</h2>
+    </div>
+
+    <div class="hitung-mundur-container" id="boxCountdown">
+        <div class="status-waktu" id="statusWaktu">Menuju Waktu Pengumuman</div>
+        <div class="grid-countdown" id="timerGrid">
+            <div class="kartu-waktu"><span class="angka-waktu" id="hari">00</span><span class="label-waktu">Hari</span></div>
+            <div class="kartu-waktu"><span class="angka-waktu" id="jam">00</span><span class="label-waktu">Jam</span></div>
+            <div class="kartu-waktu"><span class="angka-waktu" id="menit">00</span><span class="label-waktu">Menit</span></div>
+            <div class="kartu-waktu"><span class="angka-waktu" id="detik">00</span><span class="label-waktu">Detik</span></div>
+        </div>
+    </div>
+
+    <p style="color: #334155; margin-bottom: 10px;">Masukkan <b>NISN</b> Anda pada kolom di bawah ini:</p>
+    
+    <div class="masukan">
+        <input type="text" id="inputNisn" placeholder="Contoh: 0012345678" maxlength="10" disabled>
+    </div>
+
+    <button class="tombol" id="btnCek" onclick="cekHasil()" disabled>🔍 LIHAT HASIL KELULUSAN</button>
+
+    <div id="tampilanHasil" class="hasil">
+        <hr style="margin:15px 0; border: 0; border-top: 1px solid #cbd5e1;">
+        <p style="font-weight: normal; color: #475569;">Nama Lengkap Siswa:</p>
+        <div class="nama-siswa" id="namaSiswa"></div>
+        <p style="font-weight: normal; color: #475569; margin-top: 10px;">Keterangan Kelulusan:</p>
+        <div class="status" id="keterangan"></div>
+    </div>
+
+    <div class="info">
+        ✅ Ditetapkan di: Cilandak, Jakarta Selatan<br>
+        Tanggal: 15 Juni 2026
+    </div>
+</div>
+
+<script>
+const tanggalPengumuman = new Date("2026-06-15T10:00:00").getTime();
+
+const hitungMundur = setInterval(function() {
+    const sekarang = new Date().getTime();
+    const selisih = tanggalPengumuman - sekarang;
+
+    const d = Math.floor(selisih / (1000 * 60 * 60 * 24));
+    const h = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((selisih % (1000 * 60)) / 1000);
+
+    document.getElementById("hari").innerText = d < 10 ? "0" + d : d;
+    document.getElementById("jam").innerText = h < 10 ? "0" + h : h;
+    document.getElementById("menit").innerText = m < 10 ? "0" + m : m;
+    document.getElementById("detik").innerText = s < 10 ? "0" + s : s;
+
+    if (selisih < 0) {
+        clearInterval(hitungMundur);
+        document.getElementById("statusWaktu").innerText = "Sistem Pengumuman";
+        document.getElementById("timerGrid").innerHTML = "<div class='waktu-habis'>🎉 PENGUMUMAN RESMI DIBUKA</div>";
+        document.getElementById("inputNisn").disabled = false;
+        document.getElementById("btnCek").disabled = false;
+    }
+}, 1000);
+
+const DataSiswa = [
+    {nisn:"3131589991",nama:"ALIKA KESYA"},{nisn:"3134729024",nama:"ALIKA ZAHIRA KIRANA"},{nisn:"3140984408",nama:"ALISHA SHAKIRA KHUMAIRAH"},
+    {nisn:"0135201558",nama:"ANDI FARHAN AKMAL"},{nisn:"3147180145",nama:"ARIZQIO MADA LEKSONO"},{nisn:"3148998571",nama:"BILQIS KANZA AZAHRA"},
+    {nisn:"0135011138",nama:"DAFFA ARKAN BRAMANTI"},{nisn:"3133518134",nama:"DARREN VIGO JULIANO"},{nisn:"0131917662",nama:"DIVYA ARUNA ASHA"},
+    {nisn:"0135579831",nama:"ELISYAH MISAEL LAUWANG"},{nisn:"0136580933",nama:"FIDELIS ALDO PASKAHANANTYO"},{nisn:"3139254329",nama:"FIDELIS NATHANEL OSAZE"},
+    {nisn:"3138066724",nama:"FIDELIS SHAMUEL TOBIAS"},{nisn:"3140925681",nama:"HAGIA SOFYA KHAIRANA SUTIONO"},{nisn:"0134348123",nama:"IGA AYU SRI DHANWANTARI"},
+    {nisn:"3136005544",nama:"KAISAR RASYID SANTOSO"},{nisn:"3140284168",nama:"KANAYA AZZURA"},{nisn:"0137800648",nama:"KEYLA NATASYA ZAHARA"},
+    {nisn:"3132146058",nama:"KHAIRA ADIBA RAMADANI"},{nisn:"0146251811",nama:"KINANTI YARA KALINA"},{nisn:"3139334365",nama:"LATIFA ZAHRA RAMADHANI"},
+    {nisn:"0135771039",nama:"M. FARHAN PRAYOGI"},{nisn:"3131631888",nama:"MALAEKA SALSABILA AINA"},{nisn:"0136774112",nama:"MUH AZAMI TAMAM"},
+    {nisn:"3130351285",nama:"MUHAMAD MAULANA"},{nisn:"0135128768",nama:"MUHAMMAD PRABU AZRIEL RANDIANSYAH"},{nisn:"313351329",nama:"MUHAMMAD YUSUF APRILIYANTO"},
+    {nisn:"3126672443",nama:"NASYIFA RAMADHANI SASMITA"},{nisn:"3139731153",nama:"RAFKA TSAQIF MAULANA"},{nisn:"3135769673",nama:"RAIHAN WAHYUHADI"},
+    {nisn:"0133668492",nama:"ADELAIDA ARSYA PUTRI"},{nisn:"3137727809",nama:"ALTALOZA KARAISSA YUDISTIRA"},{nisn:"0138440345",nama:"ARKANA DEVA SIMO WIBOWO"},
+    {nisn:"3121647668",nama:"ARRAFA SYARIF ALSYAFBI"},{nisn:"3137042562",nama:"AURA ZARA CANTIKA"},{nisn:"3146477880",nama:"CALLISTA PUTRI THANIA"},
+    {nisn:"3137321407",nama:"CLAUDYA SHELENA"},{nisn:"0139571039",nama:"DENZEL MEDINA KAMIL"},{nisn:"3143519665",nama:"FARID FAQIH ATALLAH"},
+    {nisn:"3135049576",nama:"MIKHAYLA KHALISHA AZKA"},{nisn:"0139563658",nama:"MUCHAMMAD IBAD NAILUZZAQWAN"},{nisn:"3132609942",nama:"MUHAMAD ABGARI NURZAMAN"},
+    {nisn:"0145016495",nama:"MUHAMMAD EMIRLUDY MAKALAM"},{nisn:"3131021301",nama:"MUHAMMAD RIFA'I AZWAN"},{nisn:"0132476124",nama:"NADA SHENITHA ARBI"},
+    {nisn:"3136772515",nama:"NADYA APRILYA"},{nisn:"0133821537",nama:"NAIRA DANASTRI RAMADHANI"},{nisn:"0146483795",nama:"NAURA CHAIRUNNISA TANY"},
+    {nisn:"3137536385",nama:"NUR KHOLISH FAEYZA KAMIL"},{nisn:"0135133538",nama:"NURUL INAYAH"},{nisn:"3131080476",nama:"QIBRAN PUTRA ANANTA"},
+    {nisn:"3133931536",nama:"RADITYA DANOEYUDHO SOEHARSOPUTRO"},{nisn:"3134332646",nama:"RASYA AMANDA ZAHIRA"},{nisn:"3147616282",nama:"RASYID IBRAHIM"},
+    {nisn:"3139913251",nama:"RIFFA SHAFIYYA NURTANTI"},{nisn:"3134581909",nama:"RISA DWI CAHAYA NINGRUM"},{nisn:"0134099807",nama:"SALWA RAMADHANI SURIANINGRAT"},
+    {nisn:"3142843264",nama:"SHOFURA HASTHI NURRUSHIA"},{nisn:"3134856207",nama:"YETI RISMAWATI"},{0133314677: "ZAFRAN AUGUSTA ZAHABI"},
+    {nisn:"3130950706",nama:"ZAINAL ARIF"},{nisn:"3133299446",nama:"ALICYA QUINN QATRUNADA"},{nisn:"3130069198",nama:"ALTALUNA RADINKA YUDISTIRA"},
+    {nisn:"3134308414",nama:"ANGGIETA TUILAN"},{nisn:"3142684778",nama:"ANINDHITO GENDHING LINANGKUNG"},{nisn:"0138200516",nama:"AQMAR GALIH YUDHASA"},
+    {nisn:"0131245939",nama:"ARSYILLA KHAIRA PUTRI"},{nisn:"3135232309",nama:"AZZALFA ASSYABIYA ZUHDA"},{nisn:"0138647165",nama:"CALISTA RAFANI"},
+    {nisn:"3135178513",nama:"DARA PRAMUDITA MECCA"},{nisn:"3121540510",nama:"DEANDRA KSATRIA MUHAROM"},{nisn:"0139107213",nama:"DEWABRATA AUFA MUHAMMAD"},
+    {nisn:"0135416498",nama:"FAJRIYAH HANA SENTOSA"},{nisn:"0131869548",nama:"FEIYAZ REZKYA AHMAD"},{nisn:"3148810141",nama:"INAYAH WIDYANINGSIH"},
+    {nisn:"3137267225",nama:"KHANSA AYU TIANDARA"},{nisn:"3130087002",nama:"MIKHAIL TIMOTHY STEVEN SIMORANGKIR"},{nisn:"3141086295",nama:"MUAZZAM AR RASYID"},
+    {nisn:"0138601202",nama:"MUHAMMAD HAIKAL AKBAR"},{nisn:"3140994768",nama:"MUHAMMAD IBNUL ARKAN"},{nisn:"0138458448",nama:"MUHAMMAD RIDWAN YANNAUFAL"},
+    {nisn:"3139349717",nama:"NADZAR WAHYU ISNAIN"},{nisn:"3130673168",nama:"NAMIRA ADELIA AZAHRA"},{nisn:"3146570262",nama:"NAQIYYAH MAULIDA RHAHMAN"},
+    {nisn:"3144020106",nama:"NOAH HAZARD AL-HADI"},{nisn:"3132968476",nama:"RAEYHAN AL FATHIR ISMAIL PUTRA"},{nisn:"0138981946",nama:"RANA ALIFA YUMNA"},
+    {nisn:"3134147127",nama:"RASYA ABIYAN RAINDRA IRAWAN"},{nisn:"3131925812",nama:"RAYHAN AHMAD SYABANI"},{nisn:"0147516134",nama:"SITI HAFIZAH NAMIRA AQSHADRYA"},
+    {nisn:"3136395458",nama:"ZICO RAMADHAN SUTANSYAH"},{nisn:"0139044987",nama:"AFIFAH ROBYATUL KHAIRINISWA"},{nisn:"3139943572",nama:"ALYA DAVINA ANAVISCO"},
+    {nisn:"3137137975",nama:"AMANDA CHAIRUN NISA"},{nisn:"0137759113",nama:"ANDIRA DZAKY AL-FATH"},{nisn:"3134587198",nama:"ANISAH NABILAH KHAIRIYAH"},
+    {nisn:"3130553932",nama:"ASSYIFA NURUL AZMI"},{nisn:"0146401893",nama:"DHANU ERLANGGA JATI"},{nisn:"3137838623",nama:"FARAH ALMAGHFIRA HAKIM"},
+    {nisn:"3133871243",nama:"FITRIANI WIDIYATI"},{nisn:"0133927715",nama:"GADHYZA ALANA PRAMUDITO"},{nisn:"0137879063",nama:"HAFIDZ ALFALAH"},
+    {nisn:"0141359759",nama:"HANIF PUTRA PERMANA"},{nisn:"3132273725",nama:"KENZIE RAQILLA YASID"},{nisn:"3130946987",nama:"KEYMITA ARTA HUMAEIROH"},
+    {nisn:"0135550364",nama:"MALEEKA HADREANA QAIREEN"},{nisn:"0133085680",nama:"MUHAMMAD ALDI SHIHAB"},{nisn:"0134143666",nama:"MUHAMMAD ARTHUR AL FATIH"},
+    {nisn:"3136808417",nama:"MUHAMMAD FADHILAH"},{nisn:"3142688205",nama:"MUHAMMAD NUR RIZKY"},{nisn:"3147714166",nama:"NADIRA KINANTI PUTRI"},
+    {nisn:"3134077502",nama:"NAYFA ZACHIRA MU'ARIF"},{nisn:"3131132300",nama:"NAYLA DIVA JUDIA"},{nisn:"3132078193",nama:"QINAN KINARENGGANIS APRILIA"},
+    {nisn:"3131357394",nama:"QORIANKA MAGNIDAYA MARINO"},{nisn:"0142236193",nama:"RANIA FATIMAH"},{0144995826: "RAZENDRA ARSYAD DIEGO"},
+    {nisn:"3135949319",nama:"RISKI AMIRULLOH"},{nisn:"0133884261",nama:"ROHMAD ZAKY PRANAJA"},{nisn:"0134959738",nama:"STEVEN ADITIYA SETIAWAN"},
+    {nisn:"3132449976",nama:"ZAHRA ADELIA PUTRI"}
+];
+
+DataSiswa.forEach(siswa => { if(siswa.nisn) siswa.status = "LULUS"; });
+
+function cekHasil() {
+    let nisnYangDicari = document.getElementById("inputNisn").value.trim();
+    let ketemu = DataSiswa.find(siswa => siswa.nisn === nisnYangDicari);
+
+    if (ketemu) {
+        document.getElementById("namaSiswa").innerText = ketemu.nama;
+        document.getElementById("keterangan").innerText = ketemu.status;
+        
+        let kotakHasil = document.getElementById("tampilanHasil");
+        kotakHasil.className = "hasil lulus";
+        kotakHasil.style.display = "block";
+    } else {
+        alert("⚠️ NISN TIDAK DITEMUKAN! Cek kembali nomor Anda.");
+        document.getElementById("tampilanHasil").style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
